@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Software Solutions - Demo Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 0; }
+.navbar { background-color: #1a365d; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: white; }
+.navbar-brand { font-size: 20px; font-weight: bold; }
+.nav-links a { color: white; text-decoration: none; margin-left: 20px; font-size: 14px; }
+.container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+.dashboard-grid { display: grid; grid-template-columns: 240px 1fr; gap: 30px; margin-top: 20px; }
+.sidebar { background-color: white; border-radius: 8px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.sidebar-menu { list-style: none; padding: 0; margin: 0; }
+.sidebar-menu li { padding: 12px 15px; margin-bottom: 5px; border-radius: 6px; cursor: pointer; color: #4a5568; font-weight: 500; }
+.sidebar-menu li.active { background-color: #2b6cb0; color: white; }
+.sidebar-menu li:hover:not(.active) { background-color: #edf2f7; }
+.main-content { background-color: white; border-radius: 8px; padding: 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+.card { background: white; border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+.btn { background-color: #3182ce; color: white; padding: 10px 20px; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+.btn:hover { background-color: #2b6cb0; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: 600; color: #4a5568; }
+.form-control { width: 100%; padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; }
+.table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+.table th, .table td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+.table th { background-color: #f7fafc; color: #4a5568; }
+.teeth-grid { display: grid; grid-template-columns: repeat(16, 1fr); gap: 5px; margin-top: 15px; text-align: center; }
+.tooth { padding: 10px 5px; background: #edf2f7; border: 1px solid #cbd5e0; border-radius: 4px; cursor: pointer; font-size: 11px; }
+.tooth.selected { background: #e53e3e; color: white; border-color: #c53030; }
+.badge { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; }
+.badge-danger { background-color: #fed7d7; color: #9b2c2c; }
+.badge-success { background-color: #c6f6d5; color: #22543d; }
+.badge-warning { background-color: #feebc8; color: #744210; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <span class="navbar-brand">🏥 MedSoft Solutions Dashboard</span>
+        <div class="nav-links">
+            <span class="me-3 text-light-50">ব্যবহারকারী: <strong>অ্যাডমিন প্যানেল</strong></span>
+            <a href="#" class="btn btn-sm btn-danger text-white" onclick="alert('সিস্টেম লগআউট সফল!')">লগআউট</a>
+        </div>
+    </nav>
+
+    <div class="container-fluid px-4">
+        <div class="dashboard-grid">
+            
+            <!-- Sidebar Navigation -->
+            <div class="sidebar">
+                <h5 class="mb-3 pb-2 border-bottom text-secondary">মডিউল সমূহ</h5>
+                <ul class="sidebar-menu">
+                    <li class="active" onclick="switchTab('prescription')">📝 প্রেসক্রিপশন ও ডক্টর</li>
+                    <li onclick="switchTab('diagnostic')">🔬 ডায়াগনস্টিক ও ল্যাব</li>
+                    <li onclick="switchTab('hospital')">🏢 হসপিটাল ও সিরিয়াল</li>
+                    <li onclick="switchTab('eye-dental')">👁️🦷 আই ও ডেন্টাল স্পেশাল</li>
+                    <li onclick="switchTab('pharmacy')">📦 ফার্মেসি ইনভেন্টরি</li>
+                    <li onclick="switchTab('physio')">🏃‍♂️ ফিজিওথেরাপি প্যাকেজ</li>
+                    <li onclick="switchTab('security')">🔐 সিকিউরিটি ও রোলস</li>
+                </ul>
+            </div>
+
+            <!-- Main Interactive Screen Content -->
+            <div class="main-content">
+                
+                <!-- 1. PRESCRIPTION WRITING SECTION -->
+                <div id="prescription" class="tab-content">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>📝 স্মার্ট প্রেসক্রিপশন রাইটিং প্যানেল</h2>
+                        <button class="btn btn-primary" onclick="loadTemplate()">⚡ ১-ক্লিক রেডিমেড টেমপ্লেট (টাইফয়েড)</button>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <h5>রোগীর সাধারণ তথ্য</h5>
+                                <div class="row g-2 mt-2">
+                                    <div class="col-md-6"><input type="text" class="form-control" id="pName" placeholder="রোগীর নাম" value="আব্দুর রহমান"></div>
+                                    <div class="col-md-3"><input type="number" class="form-control" id="pAge" placeholder="বয়স" value="৩৫"></div>
+                                    <div class="col-md-3"><input type="text" class="form-control" id="pSex" placeholder="লিঙ্গ" value="পুরুষ"></div>
+                                </div>
+                                <div class="mt-3">
+                                    <label class="form-label font-weight-bold">লক্ষণ / Symptoms</label>
+                                    <textarea class="form-control" id="pSymptoms" rows="2">তীব্র জ্বর (৫ দিন), মাথাব্যথা, শারীরিক দুর্বলতা।</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <h5>ওষুধ ও নির্দেশনা (Rx)</h5>
+                                <div id="medicineList">
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-md-6"><input type="text" class="form-control form-control-sm" value="Tab. Napa Extend (665mg)"></div>
+                                        <div class="col-md-3"><input type="text" class="form-control form-control-sm" value="১+০+১"></div>
+                                        <div class="col-md-3"><input type="text" class="form-control form-control-sm" value="৫ দিন"></div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-secondary mt-2" onclick="addMedicineRow()">+ নতুন ওষুধ যোগ করুন</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Digital Pad View Preview -->
+                    <div class="card mt-4 p-4" style="border: 2px dashed #3182ce; background: #fafafa;">
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                            <div>
+                                <h4 class="text-primary mb-0">ডাঃ মাহফুজুর রহমান (এমবিবিএস, এফসিপিএস)</h4>
+                                <small class="text-muted">মেডিসিন ও জনস্বাস্থ্য বিশেষজ্ঞ | রেজি নং: ১২৩৪৫</small>
+                            </div>
+                            <div class="text-end">
+                                <strong>প্যাড কাস্টমাইজেশন একটিভ</strong><br>
+                                <small class="text-success">ডিজিটাল ব্যাকগ্রাউন্ড অন</small>
+                            </div>
+                        </div>
+                        <div class="p-3" style="min-height: 150px; background: white; border: 1px solid #eee;">
+                            <p><strong>রোগীর নাম:</strong> <span id="lblRefName">আব্দুর রহমান</span> &nbsp;&nbsp;&nbsp;&nbsp; <strong>বয়স:</strong> 35 বছর</p>
+                            <hr>
+                            <h6><strong>Rx (ওষুধসমূহ):</strong></h6>
+                            <ol id="padMedicines">
+                                <li>Tab. Napa Extend (665mg) ------ ১+০+১ ------ ৫ দিন (খাবার পর)</li>
+                            </ol>
+                        </div>
+                        <div class="mt-3 text-end">
+                            <button class="btn btn-success" onclick="window.print()">🖨️ কাস্টমাইজড প্যাডে প্রিন্ট করুন</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. DIAGNOSTIC & LAB SECTION -->
+                <div id="diagnostic" class="tab-content" style="display:none;">
+                    <h2>🔬 প্যাথলজি ও ডায়াগনস্টিক টেস্ট ট্র্যাকিং</h2>
+                    <p class="text-muted">বারকোড জেনারেশন এবং অনলাইন এসএমএস রিপোর্টিং মডিউল</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-4">
+                            <div class="card text-center p-4">
+                                <h6>টেস্ট স্যাম্পল বারকোড</h6>
+                                <div class="bg-dark text-white p-3 my-3 font-monospace" style="letter-spacing: 5px;">
+                                    |||| | ||||| | ||||| <br>
+                                    #LAB-2026-9912
+                                </div>
+                                <small class="text-muted mb-2">রক্তের টিউব বা স্যাম্পল এর গায়ে অটো প্রিন্ট হয়ে লেগে যাবে।</small>
+                                <button class="btn btn-sm btn-secondary" onclick="alert('বারকোড স্টিকার প্রিন্ট হচ্ছে...')">🖨️ বারকোড প্রিন্ট</button>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card">
+                                <h5>আজকের ল্যাব রিপোর্ট ডেলিভারি স্ট্যাটাস</h5>
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>রোগীর আইডি</th>
+                                            <th>টেস্টের নাম</th>
+                                            <th>অবস্থা</th>
+                                            <th>অ্যাকশন</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>#P-102</td>
+                                            <td>CBC & Blood Sugar</td>
+                                            <td><span class="badge badge-success">রেডি</span></td>
+                                            <td><button class="btn btn-xs btn-primary py-1 px-2" style="font-size:12px;" onclick="sendSMSLink('#P-102')">📲 SMS লিংক পাঠান</button></td>
+                                        </tr>
+                                        <tr>
+                                            <td>#P-103</td>
+                                            <td>Lipid Profile</td>
+                                            <td><span class="badge badge-warning">চলমান</span></td>
+                                            <td><button class="btn btn-xs btn-light py-1 px-2" style="font-size:12px;" disabled>অপেক্ষা করুন</button></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. HOSPITAL & APPOINTMENT MANAGEMENT -->
+                <div id="hospital" class="tab-content" style="display:none;">
+                    <h2>🏢 হসপিটাল অ্যাপয়েন্টমেন্ট ও লাইভ সিরিয়াল ডিসপ্লে</h2>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-5">
+                            <div class="card">
+                                <h5>রোগীর সেলফ-বুকিং পোর্টাল (কিওস্ক/ওয়েবসাইট)</h5>
+                                <div class="form-group mt-3">
+                                    <label>ডাক্তার নির্বাচন করুন</label>
+                                    <select class="form-control">
+                                        <option>ডাঃ মাহফুজুর রহমান (মেডিসিন)</option>
+                                        <option>ডাঃ নাসরিন সুলতানা (গাইনী)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>রোগীর মোবাইল নম্বর</label>
+                                    <input type="text" class="form-control" placeholder="01XXXXXXXXX">
+                                </div>
+                                <button class="btn btn-block btn-success mt-2" onclick="alert('১-ক্লিকে সিরিয়াল বুকিং সম্পন্ন হয়েছে! সিরিয়াল নম্বর: ১৫')">🎟️ ওয়ান-ক্লিক সিরিয়াল বুক করুন</button>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <div class="card bg-dark text-white p-4 text-center">
+                                <h4 class="text-warning">📺 লাইভ সিরিয়াল ডিসপ্লে মনিটর (ওয়েটিং রুম)</h4>
+                                <hr style="border-color: #555;">
+                                <div class="row">
+                                    <div class="col-6 border-end">
+                                        <p class="mb-0 text-muted">চলমান সিরিয়াল</p>
+                                        <h1 class="display-3 text-success font-weight-bold">১২</h1>
+                                    </div>
+                                    <div class="col-6">
+                                        <p class="mb-0 text-muted">পরবর্তী সিরিয়াল</p>
+                                        <h1 class="display-3 text-info font-weight-bold">১৩</h1>
+                                    </div>
+                                </div>
+                                <div class="mt-3 bg-secondary p-2 rounded" style="font-size: 14px;">
+                                    রোগী: জনাব আলতাফ হোসেন (রুম নম্বর: ৩)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. EYE & DENTAL SPECIALIST MODUL -->
+                <div id="eye-dental" class="tab-content" style="display:none;">
+                    <h2>👁️🦷 আই ও ডেন্টাল স্পেশাল ক্লিনিক মডিউল</h2>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <h5>👁️ চোখের পাওয়ার গ্রিড (Vision Matrix)</h5>
+                                <table class="table table-bordered table-sm mt-3 text-center" style="font-size:13px;">
+                                    <thead>
+                                        <tr class="table-secondary">
+                                            <th>চোখ</th>
+                                            <th>Spherical (SPH)</th>
+                                            <th>Cylindrical (CYL)</th>
+                                            <th>Axis</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>R (ডান)</strong></td>
+                                            <td><select class="form-select form-select-sm"><option>-১.৫০</option><option>-২.০০</option></select></td>
+                                            <td><select class="form-select form-select-sm"><option>০.০০</option><option>-০.৫০</option></select></td>
+                                            <td><input type="text" class="form-control form-control-sm text-center" value="180"></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>L (বাম)</strong></td>
+                                            <td><select class="form-select form-select-sm"><option>-১.২৫</option><option>-১.৭৫</option></select></td>
+                                            <td><select class="form-select form-select-sm"><option>-০.২৫</option><option>-০.৭৫</option></select></td>
+                                            <td><input type="text" class="form-control form-control-sm text-center" value="165"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card">
+                                <h5>🦷 ডেন্টাল ভিজ্যুয়াল টিথ ম্যাপ (৩২টি দাঁত)</h5>
+                                <p class="small text-muted">যে দাঁতে সমস্যা (যেমন ক্যাভিটি বা রুট ক্যানেল) তার ওপর ক্লিক করে সিলেক্ট করুন:</p>
+                                
+                                <div class="teeth-grid">
+                                    <!-- Upper Teeth -->
+                                    <div class="tooth" onclick="toggleTooth(this)">11</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">12</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">13</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">14</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">15</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">16</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">17</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">18</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">21</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">22</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">23</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">24</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">25</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">26</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">27</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">28</div>
+                                </div>
+                                <div class="teeth-grid mt-2">
+                                    <!-- Lower Teeth -->
+                                    <div class="tooth" onclick="toggleTooth(this)">41</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">42</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">43</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">44</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">45</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">46</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">47</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">48</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">31</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">32</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">33</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">34</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">35</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">36</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">37</div>
+                                    <div class="tooth" onclick="toggleTooth(this)">38</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. PHARMACY & INVENTORY -->
+                <div id="pharmacy" class="tab-content" style="display:none;">
+                    <h2>📦 ফার্মেসি ইনভেন্টরি, লো-স্টক ও র‍্যাক লোকেশন ট্র্যাকিং</h2>
+                    
+                    <div class="card border-danger mt-4">
+                        <div class="card-header bg-danger text-white">⚠️ অটোমেটিক লো-স্টক অ্যালার্ট মডিউল</div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>ওষুধের নাম</th>
+                                        <th>র‍্যাক নম্বর (Location)</th>
+                                        <th>বর্তমান স্টক</th>
+                                        <th>অবস্থা</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="table-danger">
+                                        <td>Napa 500mg</td>
+                                        <td>র‍্যাক A, তাক ৩</td>
+                                        <td><strong>৫ বক্স</strong></td>
+                                        <td><span class="badge bg-danger">স্টক শেষ পর্যায়ে (অর্ডার করুন)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Seclo 20mg Capsule</td>
+                                        <td>র‍্যাক B, তাক ১</td>
+                                        <td>১২০ বক্স</td>
+                                        <td><span class="badge bg-success">পর্যাপ্ত</span></td>
+                                    </tr>
+                                    <tr class="table-warning">
+                                        <td>Ace Syrup</td>
+                                        <td>র‍্যাক C, তাক ২</td>
+                                        <td><strong>৮ ফাইল</strong></td>
+                                        <td><span class="badge bg-warning">রি-অর্ডার লেভেল</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. PHYSIOTHERAPY MANAGEMENT -->
+                <div id="physio" class="tab-content" style="display:none;">
+                    <h2>🏃‍♂️ ফিজিওথেরাপি প্যাকেজ ও সেশন ট্র্যাকিং ডিল</h2>
+                    
+                    <div class="card mt-4">
+                        <h5>রোগী: জসিম উদ্দিন (১০ দিনের স্পেশাল কোমর ব্যথা প্যাকেজ)</h5>
+                        <p class="text-muted">প্রতিদিনের সেশন শেষে জাস্ট টিক (Tick) মার্ক দিয়ে দিন। সম্পূর্ণ অ্যাডভান্স পেমেন্ট ট্রাকড।</p>
+                        
+                        <div class="row g-3 text-center">
+                            <div class="col-md-2"><div class="p-3 border rounded bg-success text-white">✓ দিন ১<br><small>সম্পন্ন</small></div></div>
+                            <div class="col-md-2"><div class="p-3 border rounded bg-success text-white">✓ দিন ২<br><small>সম্পন্ন</small></div></div>
+                            <div class="col-md-2"><div class="p-3 border rounded bg-success text-white">✓ দিন ৩<br><small>সম্পন্ন</small></div></div>
+                            <div class="col-md-2"><div class="p-3 border rounded bg-light text-dark" style="cursor:pointer;" onclick="this.className='p-3 border rounded bg-success text-white'; this.innerHTML='✓ দিন ৪<br><small>সম্পন্ন</small>'">দিন ৪<br><small>ক্লিক করুন</small></div></div>
+                            <div class="col-md-2"><div class="p-3 border rounded bg-light text-muted">দিন ৫</div></div>
+                            <div class="col-md-2"><div class="p-3 border rounded bg-light text-muted">দিন ৬</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. SECURITY & ROLE BASED ACCESS -->
+                <div id="security" class="tab-content" style="display:none;">
+                    <h2>🔐 রোল-বেসড অ্যাক্সেস কন্ট্রোল (Role-Based Access)</h2>
+                    <p class="text-muted">অফলাইন সিঙ্ক সুবিধা সম্বলিত ইউজার পারমিশন প্যানেল</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <div class="card">
+                                <h5>স্টাফ রোল সেটিংস</h5>
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>রোল / পদবী</th>
+                                            <th>মেডিসিন ইনপুট</th>
+                                            <th>ক্যাশ কালেকশন</th>
+                                            <th>রিপোর্ট রিড</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>রিসেপশনিস্ট</td>
+                                            <td>❌ না</td>
+                                            <td>✅ হ্যা</td>
+                                            <td>❌ না</td>
+                                        </tr>
+                                        <tr>
+                                            <td>ল্যাব টেকনিশিয়ান</td>
+                                            <td>❌ না</td>
+                                            <td>❌ না</td>
+                                            <td>✅ হ্যা</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-light">
+                                <h5>🌐 ইন্টারনেট সিঙ্ক স্ট্যাটাস (Offline Sync Feature)</h5>
+                                <div class="p-3 bg-white border rounded border-success d-flex align-items-center mt-3">
+                                    <div class="spinner-grow text-success me-3" role="status" style="width: 1rem; height: 1rem;"></div>
+                                    <div>
+                                        <strong>অফলাইন ডেটা মোড সক্রিয়!</strong><br>
+                                        <small class="text-muted">নেট চলে গেলেও ব্রাউজারে ডেটা লোকাললি সেভ থাকবে, কানেকশন এলে অটো সিঙ্ক হবে।</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive JS Functionality for switching tabs and mocking data -->
+    <script>
+        function switchTab(tabId) {
+            // Hide all tabs
+            var contents = document.getElementsByClassName('tab-content');
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].style.display = 'none';
+            }
+            // Remove active classes from sidebar
+            var menuItems = document.querySelectorAll('.sidebar-menu li');
+            menuItems.forEach(item => item.classList.remove('active'));
+            
+            // Show target tab and set active link
+            document.getElementById(tabId).style.display = 'block';
+            event.currentTarget.classList.add('active');
+        }
+
+        function loadTemplate() {
+            document.getElementById('pSymptoms').value = "তীব্র টাইফয়েড জ্বর (৭ দিন ধরে), পেটে ব্যথা ও ক্ষুধামন্দা।";
+            var medList = document.getElementById('padMedicines');
+            medList.innerHTML = "<li>Tab. Cifixime (400mg) ------ ১+০+১ ------ ১৪ দিন (খাবার পর)</li>" + 
+                                "<li>Tab. Napa Extend (665mg) ------ ১+১+১ ------ ৫ দিন</li>";
+            alert('টাইফয়েড জ্বরের ওয়ান-ক্লিক রেডিমেড টেমপ্লেট লোড হয়েছে!');
+        }
+
+        function addMedicineRow() {
+            var container = document.getElementById('medicineList');
+            var row = document.createElement('div');
+            row.className = 'row g-2 mb-2';
+            row.innerHTML = '<div class="col-md-6"><input type="text" class="form-control form-control-sm" placeholder="ওষুধের নাম"></div>' +
+                            '<div class="col-md-3"><input type="text" class="form-control form-control-sm" placeholder="ডোজ"></div>' +
+                            '<div class="col-md-3"><input type="text" class="form-control form-control-sm" placeholder="দিন"></div>';
+            container.appendChild(row);
+        }
+
+        function sendSMSLink(patientId) {
+            alert(patientId + ' রোগীর মোবাইলে রিপোর্টের পিডিএফ (PDF Download Link) অটোমেটিক এসএমএস এর মাধ্যমে পাঠানো হয়েছে!');
+        }
+
+        function toggleTooth(element) {
+            element.classList.toggle('selected');
+        }
+    </script>
+</body>
+</html>
